@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <cstring>
 
 using namespace std;
 
@@ -20,9 +21,8 @@ public:
     Array(const Array& obj) {
         size = obj.size;
         arr = new T[size];
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++)
             arr[i] = obj.arr[i];
-        }
     }
 
     ~Array() {
@@ -43,23 +43,20 @@ public:
     void resize(int newSize) {
         T* newArr = new T[newSize]();
         int minSize = (newSize < size) ? newSize : size;
+
         for (int i = 0; i < minSize; i++)
             newArr[i] = arr[i];
+
         delete[] arr;
         arr = newArr;
         size = newSize;
     }
 
     void sort() {
-        for (int i = 0; i < size - 1; i++) {
-            for (int j = 0; j < size - i - 1; j++) {
-                if (arr[j] > arr[j + 1]) {
-                    T temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                }
-            }
-        }
+        for (int i = 0; i < size - 1; i++)
+            for (int j = 0; j < size - i - 1; j++)
+                if (arr[j] > arr[j + 1])
+                    swap(arr[j], arr[j + 1]);
     }
 
     T getMin() {
@@ -89,5 +86,54 @@ public:
 
     int getSize() {
         return size;
+    }
+
+    T& operator[](int index) {
+        if (index < 0 || index >= size) {
+            cout << "Error" << endl;
+            return arr[0];
+        }
+        return arr[index];
+    }
+
+    void operator()(T value) {
+        for (int i = 0; i < size; i++)
+            arr[i] += value;
+    }
+
+    operator int() {
+        int sum = 0;
+        for (int i = 0; i < size; i++)
+            sum += arr[i];
+        return sum;
+    }
+
+    operator char* () {
+        char* str = new char[size * 12];
+        int k = 0;
+
+        for (int i = 0; i < size; i++) {
+            int n = arr[i];
+            char buf[12];
+            int j = 0;
+
+            if (n == 0) {
+                str[k++] = '0';
+            }
+            else {
+                while (n > 0) {
+                    buf[j++] = '0' + (n % 10);
+                    n /= 10;
+                }
+                while (j--) {
+                    str[k++] = buf[j];
+                }
+            }
+
+            str[k++] = ' ';
+        }
+
+        str[k] = '\0';
+        return str;
     }
 };

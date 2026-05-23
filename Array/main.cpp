@@ -24,4 +24,14 @@ int main() {
 
     cout << "After resize: ";
     a.show();
+
+    cout<<a[4]<<endl;
+
+    a(5);
+    a.show();
+    int sum = (int)a;
+    cout << sum<<endl;
+
+    string str = (char*)a;
+    cout << str;
 }
